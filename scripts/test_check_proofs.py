@@ -27,6 +27,53 @@ class ProofGateTests(unittest.TestCase):
         self.assertIsNone(FORBIDDEN.search(masked))
         self.assertEqual(source.count("\n"), masked.count("\n"))
 
+    def test_raw_strings_preserve_following_proof_escapes(self):
+        # These are valid Lean literals, including a raw trailing backslash,
+        # embedded quotes, and a quote followed by too few closing # characters.
+        literals = (
+            'r"sorry\\"',
+            'r#"say "sorry" now"#',
+            'r##"say "# sorry\n"native_decide" now"##',
+        )
+        for literal in literals:
+            with self.subTest(literal=literal):
+                prefix = f"def message : String := {literal}\n"
+                self.assertIsNone(FORBIDDEN.search(code_only(prefix)))
+                source = prefix + "theorem unfinished : True := by sorry\n"
+                masked = code_only(source)
+                findings = list(FORBIDDEN.finditer(masked))
+                self.assertEqual([match.group() for match in findings], ["sorry"])
+                self.assertEqual(findings[0].start(), source.rindex("sorry"))
+                self.assertEqual(len(source), len(masked))
+                self.assertEqual(source.count("\n"), masked.count("\n"))
+
+    def test_character_literals_do_not_hide_following_proofs(self):
+        literals = ("'a'", "'λ'", "'\"'", r"'\\'", r"'\''", r"'\x22'", r"'\u0022'")
+        for literal in literals:
+            with self.subTest(literal=literal):
+                source = (f"def marker : Char := {literal}\n"
+                          "theorem unfinished : True := by sorry\n")
+                masked = code_only(source)
+                findings = list(FORBIDDEN.finditer(masked))
+                self.assertEqual([match.group() for match in findings], ["sorry"])
+                self.assertEqual(findings[0].start(), source.rindex("sorry"))
+                self.assertEqual(len(source), len(masked))
+                self.assertEqual(source.count("\n"), masked.count("\n"))
+
+    def test_identifier_apostrophes_are_not_character_literals(self):
+        source = ("def value'a' : Nat := 1\n"
+                  "def value' : Nat := value'a'\n"
+                  "def value'' : Nat := value'\n"
+                  "theorem unfinished : True := by sorry\n")
+        self.assertEqual(code_only(source), source)
+        self.assertIsNotNone(FORBIDDEN.search(code_only(source)))
+
+    def test_raw_prefix_inside_token_is_not_a_literal(self):
+        source = ('macro "reader" message:str : command => `(command| #check $message)\n'
+                  'reader"say \\"sorry\\" now"\n')
+        self.assertIsNone(FORBIDDEN.search(code_only(source)))
+        self.assertIn('\nreader', code_only(source))
+
     def test_a_new_unimported_module_fails(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

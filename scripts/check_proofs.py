@@ -23,10 +23,16 @@ FORBIDDEN = re.compile(
     r"|debug\.skipKernelTC|debug\.skipKernelTCCheck|decide\s*\+\s*native"
 )
 IMPORT = re.compile(r"^\s*(?:(?:public|private)\s+)?import\s+([^\n]+)", re.MULTILINE)
+# Lean raw strings close with the same number of # characters they open with.
+# Match literals at token boundaries, leaving identifier apostrophes intact.
+RAW_STRING_START = re.compile(r'(?<![\w\'.!?])r(#*)"')
+CHAR_LITERAL = re.compile(
+    r"""(?<![\w'.!?])'(?:[^'\\]|\\(?:[\\'"nrt]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}))'"""
+)
 
 
 def code_only(source: str) -> str:
-    """Mask nested comments and strings, preserving offsets and newlines."""
+    """Mask comments and string/character literals, preserving source positions."""
     out = list(source)
     i, depth = 0, 0
     in_string = False
@@ -63,6 +69,16 @@ def code_only(source: str) -> str:
             end = source.find("\n", i)
             end = len(source) if end == -1 else end
             out[i:end] = " " * (end - i)
+            i = end
+        elif raw := RAW_STRING_START.match(source, i):
+            closing = '"' + raw[1]
+            end = source.find(closing, raw.end())
+            end = len(source) if end == -1 else end + len(closing)
+            out[i:end] = ["\n" if char == "\n" else " " for char in source[i:end]]
+            i = end
+        elif literal := CHAR_LITERAL.match(source, i):
+            end = literal.end()
+            out[i:end] = ["\n" if char == "\n" else " " for char in source[i:end]]
             i = end
         elif source[i] == '"':
             in_string = True

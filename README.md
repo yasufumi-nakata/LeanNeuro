@@ -36,12 +36,12 @@
 ```bash
 git clone https://github.com/yasufumi-nakata/LeanNeuro.git
 cd LeanNeuro
-lake exe cache get
+python3 scripts/fetch_mathlib_cache.py
 lake build
 lake exe leanneuro_demo
 ```
 
-`lake exe cache get` は固定したMathlibのビルド済み依存を取得します．`lake update` による依存更新は通常のセットアップには不要です．VS Codeでは公式の `leanprover.lean4` 拡張機能を利用できます．
+`scripts/fetch_mathlib_cache.py` は，プロジェクトが使用するMathlibのモジュールとその依存先のビルド済みキャッシュを取得します．全Mathlibの取得と比べて必要なディスク容量を抑えます．`lake update` による依存更新は通常のセットアップには不要です．VS Codeでは公式の `leanprover.lean4` 拡張機能を利用できます．
 
 ## 最初の実行例
 

@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 20
     env:
       LEAN_NUM_THREADS: 2
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -28,20 +30,30 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p 'test_*.py'
           python3 scripts/check_proofs.py --static-only
-      - name: Build and recheck Lean proofs
+      - name: Set up Lean
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: 'false'
-          build: 'true'
-          build-args: 'LeanNeuro LeanNeuroTests leanneuro_demo'
+          build: 'false'
           test: 'false'
           lint: 'false'
-          use-mathlib-cache: 'true'
-          leanchecker: 'true'
-          leanchecker-args: 'LeanNeuro LeanNeuroTests'
+          # A full .lake archive can exhaust the runner while being restored.
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+      - name: Fetch only imported Mathlib dependencies
+        run: python3 scripts/fetch_mathlib_cache.py
+      - name: Build Lean libraries and executable
+        run: lake build LeanNeuro LeanNeuroTests leanneuro_demo
+      - name: Recheck Lean proofs
+        run: lake env leanchecker LeanNeuro LeanNeuroTests
       - name: Audit transitive axiom dependencies
         run: python3 scripts/check_proofs.py --report build/proof-audit.json
       - name: Verify the audit rejects invalid proof dependencies
         run: python3 scripts/test_axiom_audit.py --include-native
       - name: Run exact arithmetic example
         run: lake exe leanneuro_demo
+      - name: Report disk usage
+        if: always()
+        run: |
+          df -h .
+          if [ -d .lake ]; then du -sh .lake; fi
