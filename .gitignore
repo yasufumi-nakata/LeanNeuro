@@ -1,0 +1,15 @@
+.lake/
+.elan/
+build/
+.DS_Store
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.c
+*.o
+*.so
+*.dylib
+.env
+.env.*
+!.env.example
