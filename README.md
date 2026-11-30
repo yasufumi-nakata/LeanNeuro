@@ -29,9 +29,9 @@
 - Lean：`leanprover/lean4:v4.33.1`
 - Mathlib：`v4.33.1`，コミット `0df444a360eaa60ab8c11dca51a86af692955474`
 - 依存関係：`lake-manifest.json` で固定
-- 公開状態：非公開の研究開発リポジトリ
+- 公開状態：公開（Public）の研究開発リポジトリ
 
-[Leanの公式導入手順](https://lean-lang.org/install/)に沿ってElanを導入し，リポジトリへのアクセス権があるアカウントで取得してください．
+[Leanの公式導入手順](https://lean-lang.org/install/)に沿ってElanを導入し，リポジトリを取得してください．
 
 ```bash
 git clone https://github.com/yasufumi-nakata/LeanNeuro.git
@@ -114,4 +114,4 @@ correctness does not establish empirical adequacy or preservation of consciousne
 ## 権利
 
 Copyright © 2026 Yasufumi Nakata. All rights reserved.
-公開ライセンスは未選定です．現段階では，非公開の研究開発として管理します．
+リポジトリは公開しています．ライセンスは未選定です．
