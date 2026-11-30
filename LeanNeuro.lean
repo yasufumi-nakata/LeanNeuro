@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Yasufumi Nakata.
+SPDX-License-Identifier: Apache-2.0
+-/
+
 import LeanNeuro.Dynamics.Discrete
 import LeanNeuro.Emulation.Exact
 import LeanNeuro.Emulation.Approximate

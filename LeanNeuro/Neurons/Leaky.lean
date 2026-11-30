@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Yasufumi Nakata.
+SPDX-License-Identifier: Apache-2.0
+-/
+
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
 

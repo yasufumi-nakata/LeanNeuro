@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Yasufumi Nakata.
+# SPDX-License-Identifier: Apache-2.0
+
 """Exercise the real Lean audit with compilable negative proof fixtures.
 
 Run explicitly after the project libraries have been built:

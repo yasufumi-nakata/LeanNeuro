@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Yasufumi Nakata.
+SPDX-License-Identifier: Apache-2.0
+-/
+
 import LeanNeuro.Examples.Basic
 
 /-- Run the same exact rational definitions used by the checked example. -/

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Yasufumi Nakata.
+# SPDX-License-Identifier: Apache-2.0
+
 """Fetch the Mathlib cache for imports used by this project and their dependencies.
 
 Passing only the project root modules does not traverse LeanNeuro imports in

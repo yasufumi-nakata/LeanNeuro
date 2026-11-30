@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Yasufumi Nakata.
+# SPDX-License-Identifier: Apache-2.0
+
 """Regression tests for failures that could silently escape the proof gate."""
 import json
 import tempfile

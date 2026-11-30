@@ -30,6 +30,7 @@
 - Mathlib：`v4.33.1`，コミット `0df444a360eaa60ab8c11dca51a86af692955474`
 - 依存関係：`lake-manifest.json` で固定
 - 公開状態：公開（Public）の研究開発リポジトリ
+- ライセンス：[Apache-2.0](LICENSE)（独自コード・文書・設定）
 
 [Leanの公式導入手順](https://lean-lang.org/install/)に沿ってElanを導入し，リポジトリを取得してください．
 
@@ -111,7 +112,8 @@ integrate-and-fire neurons, exact and approximate emulation, and reconstruction 
 The executable uses the same rational definitions as the checked examples. Formal
 correctness does not establish empirical adequacy or preservation of consciousness.
 
-## 権利
+## ライセンス
 
-Copyright © 2026 Yasufumi Nakata. All rights reserved.
-リポジトリは公開しています．ライセンスは未選定です．
+Copyright © 2026 Yasufumi Nakata.
+
+特記のない本リポジトリ独自のコード・文書・設定は，[Apache License 2.0](LICENSE)で提供します．第三者のコード・資材や依存パッケージには，それぞれの元のライセンスが適用されます．[第三者ライセンス・帰属表示](THIRD_PARTY_NOTICES.md)を参照してください．

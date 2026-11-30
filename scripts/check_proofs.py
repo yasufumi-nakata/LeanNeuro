@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Yasufumi Nakata.
+# SPDX-License-Identifier: Apache-2.0
+
 """Build every project root and reject incomplete or extra-axiom proofs.
 
 The lexical check is an early contributor guard. The Lean audit checks

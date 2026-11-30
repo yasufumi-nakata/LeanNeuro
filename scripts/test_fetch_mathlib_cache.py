@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Yasufumi Nakata.
+# SPDX-License-Identifier: Apache-2.0
+
 """Regressions for bounded Mathlib cache downloads on a fresh CI runner."""
 import tempfile
 import unittest

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Yasufumi Nakata.
+SPDX-License-Identifier: Apache-2.0
+-/
+
 import LeanNeuro.Emulation.Approximate
 import Mathlib.Tactic.NormNum
 

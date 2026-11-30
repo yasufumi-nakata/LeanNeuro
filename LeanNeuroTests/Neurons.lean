@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Yasufumi Nakata.
+SPDX-License-Identifier: Apache-2.0
+-/
+
 import LeanNeuro.Neurons.LIF
 import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Real.Basic
