@@ -14,6 +14,12 @@ Wulfram Gerstner, Werner M. Kistler, Richard Naud, Liam Paninski. *Neuronal Dyna
 
 膜電位の受動的な時間発展と，閾値・リセットによる発火の扱いを分ける際の出典です．初期版の離散モデルについては，その更新規則を別途明示します．教科書の連続モデルとの一致や近似誤差を，参照だけで保証するものではありません．
 
+### 観測を追加すると解消する曖昧さ
+
+Prinz，Bucher，Marder は，甲殻類の幽門回路を模した計算モデルで，異なるパラメータの組合せが類似した活動リズムを生じることを示しました．[Prinz et al., Nature Neuroscience (2004)](https://doi.org/10.1038/nn1352)
+
+`Observation.exists_exactDecoder_pair_iff` は，状態から得る二つの測定を明示した本ライブラリの定理です．第一の測定で一致する全ペアを第二の測定で識別できるとき，非空の状態集合に対して正確な復元写像が存在します．ここでの一致は厳密な等号です．原著で比較した生物学的リズムの類似性を等号に置き換えて実証したとは解釈できません．二ビットの検証例で，異なるセンサーの追加と同じセンサーの重複を比較できます．
+
 ## LeanとMathlib
 
 - [Lean Language Reference: Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)

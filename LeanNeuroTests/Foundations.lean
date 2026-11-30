@@ -50,6 +50,16 @@ theorem hidden_bit_no_decoder :
     ¬ ∃ decode : Bool → Bool × Bool, ExactDecoder Prod.fst decode := by
   exact no_exactDecoder_of_collision Prod.fst (false, false) (false, true) (by decide) rfl
 
+/-- Reading the hidden bit resolves all collisions of the visible sensor. -/
+theorem hidden_bit_recovered_with_second_sensor :
+    ∃ decode, ExactDecoder (fun s : Bool × Bool => (s.1, s.2)) decode :=
+  (exists_exactDecoder_pair_iff Prod.fst Prod.snd).2 (fun _ _ hx hy => Prod.ext hx hy)
+
+/-- Duplicating the visible reading leaves the same hidden-bit collision. -/
+theorem repeated_visible_sensor_has_no_decoder :
+    ¬ ∃ decode, ExactDecoder (fun s : Bool × Bool => (s.1, s.1)) decode :=
+  no_exactDecoder_of_collision _ (false, false) (false, true) (by decide) rfl
+
 theorem hidden_bit_no_history_decoder (inputs : List Bool) :
     ¬ ∃ decode : List Bool → Bool × Bool,
       ExactDecoder (fun state => hiddenSystem.trace state inputs) decode :=
