@@ -60,6 +60,20 @@ theorem exists_exactDecoder_iff_injective [Nonempty State] (observe : State → 
   · intro injective
     exact ⟨Function.invFun observe, Function.leftInverse_invFun injective⟩
 
+/-- Two measurements on the same state admit an exact decoder precisely when the
+second distinguishes every pair left ambiguous by the first. This is an existence
+criterion for a noiseless model; the measurements can also be entire trial traces. -/
+theorem exists_exactDecoder_pair_iff [Nonempty State] {Extra : Type w}
+    (first : State → Observation) (second : State → Extra) :
+    (∃ decode, ExactDecoder (fun s => (first s, second s)) decode) ↔
+      ∀ x y, first x = first y → second x = second y → x = y := by
+  rw [exists_exactDecoder_iff_injective]
+  constructor
+  · intro injective x y hfirst hsecond
+    exact injective (Prod.ext hfirst hsecond)
+  · intro separates x y hpair
+    exact separates x y (congrArg Prod.fst hpair) (congrArg Prod.snd hpair)
+
 /--
 If distinct states have identical traces for every common input sequence, no
 fixed finite input experiment can exactly reconstruct all states from its trace.
